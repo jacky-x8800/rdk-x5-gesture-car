@@ -4,6 +4,7 @@
 
 https://github.com/user-attachments/assets/bb74d16a-0ec7-4972-bfbf-77669cc03329
 
+*One-hand gesture starts the car and the browser HUD switches to RUNNING; a fist stops it.*
 A two-wheel self-balancing car running ROS2 Humble on a D-Robotics RDK X5,
 driven by an Edge Impulse gesture model and a browser-based teleoperation page.
 
@@ -405,6 +406,8 @@ python3 src/gesture_follow.py --debug
 Read section 10 first. This mode does not reach a usable quality level.
 
 https://github.com/user-attachments/assets/8d2cc5bd-046b-4dab-86b3-1bc816483632
+
+*Follow mode in action: inference and steering respond, but the offset tracks the torso instead of the hand - the reason it was dropped. Analysis in section 10.*
 
 ---
 
