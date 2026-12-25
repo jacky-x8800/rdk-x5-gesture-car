@@ -1,29 +1,37 @@
 # models/
 
-The Edge Impulse model binary is **not tracked by git**. It is about 15 MB,
-which is fine for git but wasteful to version, and it changes on every
-retrain.
+The Edge Impulse model binary lives here.
 
-## Expected file
+## The file
 
 ```
 models/gesture.eim
 ```
 
-A Linux (AARCH64) Unoptimized (float32) build produced by Edge Impulse.
+A Linux (AARCH64), Unoptimized (float32) build, 14.4 MB. It is **committed on
+purpose**: at this size a clone should run without a training round, and the
+model is the one piece of the pipeline that cannot be rebuilt from the source.
 
-## How to obtain it
+Git stores it without the executable bit, so after cloning:
+
+```bash
+chmod +x models/gesture.eim
+```
+
+Skip that and every node fails at load time with a permission error, not with
+a missing-model error, which is confusing.
+
+## Rebuilding it
 
 1. Open the Edge Impulse project used for training.
 2. Go to **Deployment**, choose:
    - Target: **Linux (AARCH64)**
    - Optimizations: **Unoptimized (float32)**
 3. Download the `.eim` file.
-4. Place it at `models/gesture.eim` and make it executable:
+4. Drop it in as `models/gesture.eim`, then `chmod +x` it as above.
 
-```bash
-chmod +x models/gesture.eim
-```
+A model binary is 14 MB. If you retrain repeatedly, commit only the build you
+actually run, not every export.
 
 ## Why float32 and not int8
 
