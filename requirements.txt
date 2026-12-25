@@ -4,7 +4,15 @@
 # They come from the ROS2 Humble apt packages, see docs/hardware.md.
 
 numpy>=1.21
-opencv-python>=4.5
+
+# Do NOT install opencv-python with pip on the RDK X5.
+# The vendor image already ships cv2 as the apt package python3-opencv, and a
+# pip install of opencv-python shadows it with a wheel that has no V4L2 and no
+# aarch64 optimizations, which breaks the camera pipeline in confusing ways.
+# Check first:
+#   python3 -c "import cv2; print(cv2.__version__, cv2.__file__)"
+# If that prints a path under /usr/lib/python3/dist-packages, you already have
+# it and this file has nothing to install.
 
 # edge_impulse_linux is intentionally absent from this list.
 # A plain `pip install edge_impulse_linux` fails on this board because the
