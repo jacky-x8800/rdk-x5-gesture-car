@@ -26,7 +26,6 @@ ready**; the reasons are documented rather than hidden.
 | Threshold calibration helper | working | `tools/gesture_probe.py` |
 | Dataset capture helper | working | `tools/capture_gesture.py` |
 | Gesture follow (steer by hand position) | **experimental, unreliable** | `src/gesture_follow.py` |
-| Odometry, SLAM, autonomous navigation | **not implemented** | — |
 
 ---
 
@@ -43,10 +42,6 @@ ready**; the reasons are documented rather than hidden.
 
 Full wiring notes, power budget and known hardware defects are in
 [`docs/hardware.md`](docs/hardware.md).
-
-**There is no LiDAR and no depth camera.** This is why the repository contains
-no SLAM or navigation package: 2D SLAM needs a `LaserScan`, and monocular
-visual SLAM does not run at a usable rate on this board. See section 10.
 
 ---
 
@@ -472,14 +467,6 @@ moves when the hand does, and the horizontal offset has no physical meaning.
 Tuning thresholds does not fix this; it is a domain-shift problem.
 Full analysis in `docs/troubleshooting.md`, section 13.
 
-**There is no odometry.** `ros2 topic list` on the car shows only
-`/parameter_events`, `/rosout` and `/vel_to_car`. The chassis is commanded
-open-loop. `car_driver` contains no `odom`, `Imu` or `joint_states` reference,
-so no `odom -> base_link` transform exists. SLAM and Nav2 both require that
-transform, and 2D SLAM additionally requires a `LaserScan` that this build does
-not produce. Adding a low-cost 2D LiDAR plus a laser-odometry package is the
-shortest path; see section 11.
-
 **The serial link drops out under load.** `car_driver` has been killed by
 `SerialException: write failed: [Errno 5] Input/output error`, preceded in
 `dmesg` by `usb 1-1-port4: disabled by hub (EMI?), re-enabling`. `lsusb -t`
@@ -494,19 +481,9 @@ comparison in this repository accepts both spellings.
 
 ## 11. Roadmap
 
-Ordered by dependency, not by ambition.
-
-| Step | Work | Depends on |
-|---|---|---|
-| 1 | Publish `/odom` from encoder ticks, broadcast `odom -> base_link` | access to STM32 sources, or laser odometry |
-| 2 | Add a 2D LiDAR, publish `/scan`, fix the sensor transform | hardware purchase |
-| 3 | `slam_toolbox` mapping, save `map.pgm` + `map.yaml` | step 1 + 2 |
-| 4 | Nav2 with a trimmed costmap set | step 3 |
-| 5 | Retrain the gesture model with three direction classes captured at the real operating distance | dataset work |
-
-If encoder access is impossible, `rf2o_laser_odometry` or
-`laser_scan_matcher` can derive `/odom` from `/scan` alone and skip step 1
-entirely.
+- Retrain the gesture model with three direction classes (left / straight /
+  right) captured at the real operating distance, so follow mode has a signal
+  that actually tracks the hand instead of the operator's torso.
 
 ---
 
