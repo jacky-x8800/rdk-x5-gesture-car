@@ -9,10 +9,13 @@ venv/
 *.bak
 *.bak.*
 
-# Edge Impulse model binaries are large and must not enter git history
+# Edge Impulse model binaries
+# models/gesture.eim IS committed on purpose (14 MB) so a clone runs without
+# a training round. Other .eim builds are scratch and stay out of history.
 *.eim
-models/*.eim
+!models/gesture.eim
 *.zip
+
 
 # Captured datasets and calibration images
 sample_images/
