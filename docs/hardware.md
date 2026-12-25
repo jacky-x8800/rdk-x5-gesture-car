@@ -18,17 +18,6 @@ software.
 | 7 | Network | 2.4 GHz phone hotspot | — | the board has no wired link in the field |
 | 8 | Audio | USB sound card + microphone | 0-1 | optional, only for the abandoned voice experiments |
 
-### Not present, and why it matters
-
-| Missing part | Consequence |
-|---|---|
-| 2D LiDAR | no `/scan`, therefore no `slam_toolbox`, therefore no mapping or navigation |
-| Depth camera / stereo | monocular visual SLAM is out of reach at this compute level |
-| Wheel odometry exposed to ROS | no `/odom`, no `odom -> base_link`, navigation blocked a second time |
-
-The encoders themselves exist - a balancing chassis cannot work without them -
-but the STM32 firmware does not publish them. See section 5.
-
 ---
 
 ## 2. Board specification as measured
@@ -55,9 +44,9 @@ but the STM32 firmware does not publish them. See section 5.
 | OS + ROS2 daemon | 500-600 MB |
 | **total** | **~1.1-1.3 GB** |
 
-That leaves roughly 1.3 GB free, which is enough for `slam_toolbox`
-(200-400 MB) plus a trimmed Nav2 set (600-900 MB) but not much else. Never run
-RViz2 on the board; run it on the PC and let it subscribe over the network.
+That leaves roughly 1.3 GB free, which is comfortable for the stack above and
+nothing more. Never run RViz2 on the board; run it on the PC and let it
+subscribe over the network.
 
 ---
 
@@ -152,8 +141,9 @@ over - which, by luck, is the safe direction.
 | 7 | `SerialException` catch and reopen in `car_driver` | does not prevent the drop, survives it |
 
 **Status: unresolved.** Only level 1 has been partially attempted. The current
-workaround is replugging the cable. Level 7 is the highest-value software fix
-and is listed in the README roadmap.
+workaround is replugging the cable. Level 7 is the highest-value software fix:
+catch `SerialException` in `car_driver`, close the port, reopen it after a short
+delay, and re-send the last command instead of exiting.
 
 ---
 
@@ -167,86 +157,7 @@ and is listed in the README roadmap.
 | ROS2 topic | `/vel_to_car`, type `interfaces/msg/Vel` |
 | Message fields | `x` = linear, `y` = unused, `z` = angular |
 
-### The odometry gap
-
-`ros2 topic list` on the board returns only:
-
-```
-/parameter_events
-/rosout
-/vel_to_car
-```
-
-No `/odom`, no `/imu`, no `/joint_states`. `grep -rn "odom\|Imu\|joint_states"`
-over `/home/sunrise/ros_ws/src/` returns nothing, so this is not a
-"published but unsubscribed" situation - the driver never had the capability.
-
-**To confirm whether the firmware talks at all**, stop `car_driver` first (it
-holds the port), then listen:
-
-```bash
-sudo chmod 666 /dev/ttyACM0
-timeout 5 cat /dev/ttyACM0 | hexdump -C | head -40
-```
-
-| Result | Meaning | Path forward |
-|---|---|---|
-| silence | STM32 only receives | firmware change, or laser odometry |
-| periodic blocks | firmware reports, driver discards | driver-side parser only |
-| isolated bytes | heartbeat or ACK | needs the firmware protocol doc |
-
-**Three ways out, in order of effort:**
-
-1. If the firmware reports: parse it in `car_driver`, integrate to `/odom`,
-   broadcast `odom -> base_link`. Half a day.
-2. If STM32 sources are available: add a periodic report of encoder counts and
-   IMU yaw. Two to three days.
-3. If neither: add a 2D LiDAR and derive odometry from scan matching with
-   `rf2o_laser_odometry` or `laser_scan_matcher`. No chassis changes at all.
-
-Option 3 is attractive because the LiDAR is needed for mapping regardless, and
-a balancing chassis produces poor encoder odometry anyway - the continuous
-fore/aft corrections that keep it upright integrate into phantom displacement.
-
----
-
-## 6. Adding a LiDAR
-
-The minimum viable upgrade for mapping and navigation.
-
-| Candidate | Interface | Approx. price | Notes |
-|---|---|---|---|
-| LD19 / D500 | UART or USB adapter | low | 360 degree, 10 Hz, adequate for indoor mapping |
-| RPLIDAR A1M8 | USB | medium | well supported in ROS2, more mature driver |
-
-Requirements either way:
-
-- 10 Hz scan rate minimum, otherwise `slam_toolbox` struggles
-- mount it **rigidly and high**, close to the chassis rotation centre, so pitch
-  corrections amplify as little as possible
-- publish `laser -> base_link` as a static transform, measured, not eyeballed
-
-Expected result: `slam_toolbox` produces a usable 2D map in a room or
-classroom. Long featureless corridors will drift, which is normal for 2D SLAM
-without loop closure landmarks.
-
-### A balancing-chassis specific warning
-
-A balancing robot never truly stands still - it oscillates through roughly
-1-2 degrees continuously. With the LiDAR bolted to the chassis, that oscillation
-enters the scan directly:
-
-- walls appear as double lines or sawtooth edges
-- encoder-derived heading drifts much faster than on a four-wheel platform,
-  because pitch corrections integrate into fake displacement
-
-Mitigations: rigid high mount, raise `minimum_travel_distance` in
-`slam_toolbox` from the default 0.5 to about 0.8, and use IMU yaw for heading
-instead of integrating wheel speeds.
-
----
-
-## 7. Power
+## 6. Power
 
 - The board is fed from the chassis rail, so motor current spikes are visible
   on the board supply.
@@ -256,7 +167,7 @@ instead of integrating wheel speeds.
 
 ---
 
-## 8. Network
+## 7. Network
 
 The vehicle has no wired link. It joins a 2.4 GHz phone hotspot, and the PC
 joins the same hotspot.
@@ -283,7 +194,7 @@ numeric output of `hostname -I`, read fresh every session.
 
 ---
 
-## 9. Startup checklist
+## 8. Startup checklist
 
 Physical, before any software:
 
