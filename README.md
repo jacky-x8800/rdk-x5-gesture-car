@@ -404,6 +404,8 @@ python3 src/gesture_follow.py --debug
 
 Read section 10 first. This mode does not reach a usable quality level.
 
+https://github.com/user-attachments/assets/8d2cc5bd-046b-4dab-86b3-1bc816483632
+
 ---
 
 ## 8. Mutual exclusion
