@@ -56,8 +56,8 @@ if ! grep -q "ros/humble/setup.bash" ~/.bashrc; then
 if [ -f /opt/ros/humble/setup.bash ]; then
   source /opt/ros/humble/setup.bash
 fi
-if [ -f /home/sunrise/ros_ws/install/setup.bash ]; then
-  source /home/sunrise/ros_ws/install/setup.bash
+if [ -f "$HOME/ros_ws/install/setup.bash" ]; then
+  source "$HOME/ros_ws/install/setup.bash"
 fi
 EOF
     echo "OK   appended to ~/.bashrc, new terminals pick it up"
