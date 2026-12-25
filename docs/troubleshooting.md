@@ -471,7 +471,6 @@ physical meaning.
 |---|---|
 | Retrain with direction classes | add `one_left` / `one_mid` / `one_right`, capture at the real operating distance **with the body in frame**, resize the full frame rather than center-cropping so the horizontal position survives |
 | Discrete commands | keep three classes but treat them as gears, add hysteresis + frame hold + slew limiting so the output is smooth despite a discrete decision |
-| Sensor change | a 2D LiDAR gives position directly and makes the whole skin-segmentation detour unnecessary |
 
 **Status.** The node is kept in `src/gesture_follow.py` for reference. It works
 mechanically - inference, publishing, control loop, mutual exclusion - and fails
