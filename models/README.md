@@ -57,6 +57,8 @@ This single mismatch cost several days of debugging; see
 | Inference rate used | 8 Hz |
 | Input preprocessing | center 320x320 crop, resize to 96x96, RGB, packed int32 |
 
+<img width="514" height="888" alt="Edge Impulse validation confusion matrix: none, one and zore each at 100%, overall accuracy 100%" src="https://github.com/user-attachments/assets/f321166e-6ffb-4888-bf07-6d733db73223" />
+
 The packing step matters: `classify()` expects **one int32 per pixel**
 (9216 values for a 96x96 image), not three floats per pixel. See
 `docs/troubleshooting.md`, section 12.
