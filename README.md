@@ -40,7 +40,7 @@ ready**; the reasons are documented rather than hidden.
 | Compute board | D-Robotics RDK X5, 8x Cortex-A55, aarch64 | Ubuntu 22.04.5, 2.6 GiB usable RAM |
 | Chassis | Two-wheel self-balancing, STM32 controller | serial `/dev/ttyACM0`, CDC-ACM |
 | Camera | USB UVC, 640x480 @ 30 fps, MJPEG | `/dev/video*` |
-| Audio (optional) | USB sound card + mic | only used by the voice experiments, not required |
+| Audio | USB sound card + mic | not used by any node here; the PortAudio apt packages are only a build dependency of `edge_impulse_linux` |
 | Network | 2.4 GHz phone hotspot | the board has no wired link in the field |
 | Power | On-board battery pack for the chassis | the board is powered from the chassis rail |
 
