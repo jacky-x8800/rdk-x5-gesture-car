@@ -307,13 +307,17 @@ makes the environment available without typing `source` again.
 
 ### 6.2 Place the model and fix the paths
 
+The model ships with the repository, so nothing needs to be exported:
+
 ```bash
 mkdir -p /home/sunrise/ros_ws2/models
-# copy gesture.eim there, then
+cp /path/to/rdk-x5-gesture-car/models/gesture.eim /home/sunrise/ros_ws2/models/
 chmod +x /home/sunrise/ros_ws2/models/gesture.eim
 ```
 
-See `models/README.md` for how to export it from Edge Impulse.
+`chmod +x` is not optional. Git does not store the executable bit for the
+binary, and without it the nodes fail with a permission error instead of a
+missing-model error, which sends you looking in the wrong place.
 
 **If your deployment root is not `/home/sunrise/ros_ws2`**, every script carries
 that path literally. Rewrite all of them in one shot before doing anything else:
@@ -325,6 +329,9 @@ sed -i 's#/home/sunrise/ros_ws2#/your/actual/path#g' src/*.py tools/*.py
 grep -rn "/home/sunrise/ros_ws2" src tools    # should print nothing
 ```
 
+`src/*.py` and `tools/*.py` are the only files with a hard-coded path.
+`scripts/setup_env.sh` uses `$HOME/ros_ws` and needs no edit.
+
 Also check the serial device, which differs between boards:
 
 ```bash
@@ -335,6 +342,7 @@ grep -rn "tty" src/*.py
 The paths stay literal in the source on purpose. This is a single-vehicle
 deployment, and an environment variable would add a failure mode while saving
 one `sed` command.
+
 
 ### 6.3 Run
 
