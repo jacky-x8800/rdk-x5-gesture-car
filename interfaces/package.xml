@@ -4,7 +4,7 @@
   <name>interfaces</name>
   <version>0.0.1</version>
   <description>Velocity message for the gesture-controlled balance car.</description>
-  <maintainer email="todo@example.com">maintainer</maintainer>
+  <maintainer email="jacky-x8800@users.noreply.github.com">maintainer</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
