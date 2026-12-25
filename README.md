@@ -5,6 +5,7 @@
 https://github.com/user-attachments/assets/bb74d16a-0ec7-4972-bfbf-77669cc03329
 
 *One-hand gesture starts the car and the browser HUD switches to RUNNING; a fist stops it.*
+
 A two-wheel self-balancing car running ROS2 Humble on a D-Robotics RDK X5,
 driven by an Edge Impulse gesture model and a browser-based teleoperation page.
 
@@ -208,7 +209,7 @@ rdk-x5-gesture-car/
 │   ├── architecture.md        data flow, arbitration, timing
 │   ├── troubleshooting.md     13 real faults and their fixes
 │   └── hardware.md            wiring, power, known defects
-├── models/                    gesture.eim (git-ignored, see its README)
+├── models/                    gesture.eim (14 MB, committed, see its README)
 └── data/                      datasets (git-ignored, see its README)
 ```
 
@@ -342,7 +343,6 @@ grep -rn "tty" src/*.py
 The paths stay literal in the source on purpose. This is a single-vehicle
 deployment, and an environment variable would add a failure mode while saving
 one `sed` command.
-
 
 ### 6.3 Run
 
@@ -509,7 +509,7 @@ comparison in this repository accepts both spellings.
 - [`docs/architecture.md`](docs/architecture.md) - data flow, arbitration logic, timing budget
 - [`docs/troubleshooting.md`](docs/troubleshooting.md) - 13 faults, symptom to root cause
 - [`docs/hardware.md`](docs/hardware.md) - wiring, power, known defects
-- [`models/README.md`](models/README.md) - model export and label set
+- [`models/README.md`](models/README.md) - the model binary, labels and training details
 
 ---
 
