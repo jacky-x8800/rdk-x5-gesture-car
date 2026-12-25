@@ -1,6 +1,6 @@
 # RDK X5 Gesture-Controlled Balance Car
 
-<img width="900" alt="RDK X5 self-balancing car, browser teleop page and the one-hand start gesture" src="https://github.com/user-attachments/assets/d74f53a7-0aa6-4618-a1a6-da606472665c" />
+<img width="900" height="506" alt="RDK X5 self-balancing car, browser teleop page and the one-hand start gesture" src="https://github.com/user-attachments/assets/d74f53a7-0aa6-4618-a1a6-da606472665c" />
 
 A two-wheel self-balancing car running ROS2 Humble on a D-Robotics RDK X5,
 driven by an Edge Impulse gesture model and a browser-based teleoperation page.
