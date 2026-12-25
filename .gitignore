@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Backups produced during on-vehicle patching
+*.bak
+*.bak.*
+
+# Edge Impulse model binaries are large and must not enter git history
+*.eim
+models/*.eim
+*.zip
+
+# Captured datasets and calibration images
+sample_images/
+gesture_data/
+data/*
+!data/README.md
+
+# Logs and local scratch
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
