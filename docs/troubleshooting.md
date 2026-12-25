@@ -10,6 +10,8 @@ written down.
 ## 1. 1920x1080 camera fails to start, and 640x480 still burns CPU
 
 **Symptom.** `usb_cam` at 1920x1080 exits during startup. At the resolutions it
+<img width="737" height="669" alt="Edge Impulse SDK probe on the RDK X5: model labels and correct classification for none, one and zore" src="https://github.com/user-attachments/assets/fc16615c-e8c6-4dbe-9e2b-27a58b7b7d7a" />
+
 does accept, one core runs hot and the rest of the pipeline starves.
 
 **Isolation.** Restart the camera node at successively lower resolutions and
