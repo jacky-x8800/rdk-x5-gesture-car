@@ -314,6 +314,21 @@ chmod +x /home/sunrise/ros_ws2/models/gesture.eim
 binary, and without it the nodes fail with a permission error instead of a
 missing-model error, which sends you looking in the wrong place.
 
+Both the model and the scripts have to land in a fixed layout, because the
+commands in section 6.3 are absolute paths. On the reference vehicle it is:
+
+```bash
+/home/sunrise/ros_ws2/
+├── models/gesture.eim        the model placed above
+├── src/                      gesture_control.py, gesture_follow.py,
+│                             web_teleop.py, camera_640.launch.py
+└── tools/                    gesture_probe.py, capture_gesture.py
+```
+
+`src/` and `tools/` are copied into that tree, not into `ros_ws`: `ros_ws` is
+the colcon workspace that only builds the `interfaces` package, `ros_ws2` is a
+plain directory of Python scripts that are run directly with `python3`.
+
 **If your deployment root is not `/home/sunrise/ros_ws2`**, every script carries
 that path literally. Rewrite all of them in one shot before doing anything else:
 
@@ -326,6 +341,15 @@ grep -rn "/home/sunrise/ros_ws2" src tools    # should print nothing
 
 `src/*.py` and `tools/*.py` are the only files with a hard-coded path.
 `scripts/setup_env.sh` uses `$HOME/ros_ws` and needs no edit.
+
+Place the scripts only after the paths inside them are correct:
+
+```bash
+mkdir -p /home/sunrise/ros_ws2/{src,tools,models}
+cp src/*        /home/sunrise/ros_ws2/src/
+cp tools/*.py   /home/sunrise/ros_ws2/tools/
+ls -l /home/sunrise/ros_ws2/src /home/sunrise/ros_ws2/tools
+```
 
 Also check the serial device, which differs between boards:
 
@@ -349,7 +373,7 @@ ros2 run car_driver driver
 
 ```bash
 # terminal 2 - camera pipeline, also starts the 8080 stream
-ros2 launch /home/sunrise/ros_ws2/camera_640.launch.py
+ros2 launch /home/sunrise/ros_ws2/src/camera_640.launch.py
 ```
 
 ```bash
@@ -361,6 +385,11 @@ Open `http://<hostname>.local:8080/stream?topic=/image_raw&type=mjpeg&width=480&
 and confirm the picture is the right way up and running at roughly 30 fps. If
 it is upside down, the camera is mounted inverted - turn the bracket, do not
 patch the pipeline.
+
+If no stream appears at all, check that `video_device` in
+`camera_640.launch.py` matches the camera's actual `/dev/video*` index, which is
+`/dev/video0` by default and is the first thing to edit when a second camera is
+plugged in.
 
 ### 6.4 Verify the chain
 
