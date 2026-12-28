@@ -1,4 +1,5 @@
-# RDK X5 Gesture-Controlled Balance Car **English** | [简体中文](README.zh-CN.md)
+# RDK X5 Gesture-Controlled Balance Car 
+**English** | [简体中文](README.zh-CN.md)
 
 <img width="900" height="506" alt="RDK X5 self-balancing car, browser teleop page and the one-hand start gesture" src="https://github.com/user-attachments/assets/d74f53a7-0aa6-4618-a1a6-da606472665c" />
 
