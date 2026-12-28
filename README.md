@@ -67,35 +67,29 @@ Full wiring notes, power budget and known hardware defects are in
 
 ## 4. System architecture
 
-```
-                    ┌──────────────────┐
-   USB camera ─────▶│    usb_cam       │
-   640x480@30       │  mjpeg2rgb       │
-                    └────────┬─────────┘
-                             │ /image_raw
-              ┌──────────────┼──────────────────┬─────────────────┐
-              │              │                  │                 │
-     ┌────────▼───────┐ ┌────▼──────────┐ ┌─────▼──────────┐      │
-     │gesture_control │ │gesture_follow │ │web_video_server│      │
-     │  (--drive)     │ │ (experimental)│ │   :8080        │      │
-     └────────┬───────┘ └────┬──────────┘ └────────────────┘      │
-              │ /vel_to_car  │ /vel_to_car                          │
-              │              │                    ┌───────────────▼──┐
-              │              │                    │    web_teleop    │
-              │              │                    │      :8090       │
-              │              │                    └───┬──────┬───────┘
-              │              │      /gesture/status  │      │ /vel_to_car
-              │              │   ◀──────────────────┘      │
-              └──────────────┴─────────────┬───────────────┘
-                                           │
-                                  ┌────────▼─────────┐
-                                  │    car_driver    │
-                                  │  serial bridge   │
-                                  └────────┬─────────┘
-                                           │ /dev/ttyACM0
-                                  ┌────────▼─────────┐
-                                  │       STM32      │
-                                  └──────────────────┘
+```mermaid
+flowchart TD
+    CAM["USB camera<br/>640x480 @ 30 fps"]
+    USBCAM["usb_cam<br/>mjpeg2rgb"]
+    GC["gesture_control<br/>--drive"]
+    GF["gesture_follow<br/>experimental"]
+    WVS["web_video_server<br/>:8080"]
+    WT["web_teleop<br/>:8090"]
+    CD["car_driver<br/>serial bridge"]
+    MCU["STM32<br/>chassis"]
+    BROWSER["Browser<br/>operator's laptop"]
+
+    CAM --> USBCAM
+    USBCAM -->|"/image_raw"| GC
+    USBCAM -->|"/image_raw"| GF
+    USBCAM -->|"/image_raw"| WVS
+    GC -->|"/vel_to_car"| CD
+    GF -->|"/vel_to_car"| CD
+    WT -->|"/vel_to_car"| CD
+    GC -->|"/gesture/status"| WT
+    WT -->|"HTTP :8090"| BROWSER
+    WVS -.->|"MJPEG :8080"| BROWSER
+    CD -->|"/dev/ttyACM0"| MCU
 ```
 
 Only **one** node may publish `/vel_to_car` at a time. Three mechanisms keep
