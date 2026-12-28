@@ -1,4 +1,5 @@
-# RDK X5 手势控制自平衡小车 [English](README.md) | **简体中文**
+# RDK X5 手势控制自平衡小车 
+[English](README.md) | **简体中文**
 
 <img width="900" height="506" alt="RDK X5 自平衡小车、浏览器遥操作页面与单手启动手势" src="https://github.com/user-attachments/assets/d74f53a7-0aa6-4618-a1a6-da606472665c" />
 
